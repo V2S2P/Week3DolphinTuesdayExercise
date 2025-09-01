@@ -92,6 +92,7 @@ public class HibernateConfig {
         configuration.addAnnotatedClass(Fee.class);
         configuration.addAnnotatedClass(Event.class);
         configuration.addAnnotatedClass(PersonEvent.class);
+        configuration.addAnnotatedClass(Note.class);
     }
 
     private static EntityManagerFactory createEMF(boolean forTest) {

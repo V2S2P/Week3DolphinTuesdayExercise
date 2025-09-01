@@ -55,8 +55,19 @@ public class Person {
     @OneToMany(mappedBy = "person", cascade = CascadeType.ALL)
     private Set<PersonEvent> events = new HashSet<>();
 
-    public  void addEvent(Person person, Event event, LocalDate signupDate, int eventFee) {
+    public void addEvent(Person person, Event event, LocalDate signupDate, int eventFee) {
         PersonEvent personEvent = new PersonEvent(person, event, signupDate, eventFee);
         this.events.add(personEvent);
+    }
+
+    // Relation 1:M
+    @OneToMany(mappedBy = "person",cascade = CascadeType.ALL)
+    private Set<Note> notes = new HashSet<>();
+
+    public void addNote(Note note) {
+        this.notes.add(note);
+        if (note != null) {
+            note.setPerson(this); //Sets the Note class's Person field to be "this" person(IE the current person object you're working on)
+        }
     }
 }
