@@ -24,10 +24,11 @@ public class Main {
             person.addFee(fee);
 
             Event event = new Event("DM", LocalDate.now());
-            person.addEvent(event);
+            person.addEvent(person, event, LocalDate.now(), 250);
 
             em.getTransaction().begin();
             em.persist(person);
+            em.persist(event);
             em.getTransaction().commit();
         }
     }

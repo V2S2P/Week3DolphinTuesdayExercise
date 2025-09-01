@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDate;
+import java.util.HashSet;
 import java.util.Set;
 
 @Data
@@ -21,6 +22,9 @@ public class Event {
 
     private String name;
     private LocalDate date;
+
+    @OneToMany(mappedBy = "event", cascade = CascadeType.ALL)
+    private Set<PersonEvent> persons = new HashSet<>();
 
     public Event(String name, LocalDate date) {
         this.name = name;

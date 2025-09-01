@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -50,12 +51,12 @@ public class Person {
         }
     }
 
-    // Relation M:M
+    // Relation 1:M
+    @OneToMany(mappedBy = "person", cascade = CascadeType.ALL)
+    private Set<PersonEvent> events = new HashSet<>();
 
-    @ManyToMany(cascade = CascadeType.PERSIST)
-    private Set<Event> events = new HashSet<>();
-
-    public void addEvent(Event event) {
-        this.events.add(event);
+    public  void addEvent(Person person, Event event, LocalDate signupDate, int eventFee) {
+        PersonEvent personEvent = new PersonEvent(person, event, signupDate, eventFee);
+        this.events.add(personEvent);
     }
 }
